@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 39 - AI Help Desk Agent</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<main class="shell">
+
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">DAY 39 | GEN AI PROJECT</p>
+            <h1>AI Help Desk Agent</h1>
+            <p class="subtitle">
+                Unassigned osTicket queue | Groq AI response generation
+            </p>
+        </div>
+
+        <div class="status-wrap">
+            <span id="healthDot" class="dot"></span>
+            <span id="healthText">Checking services...</span>
+        </div>
+    </header>
+
+    <section class="summary-row">
+
+        <div class="summary-card">
+            <span class="summary-label">Unassigned Tickets</span>
+            <strong id="ticketCount">0</strong>
+        </div>
+
+        <div class="summary-card">
+            <span class="summary-label">AI Model</span>
+            <strong class="model-name">GPT OSS 120B</strong>
+        </div>
+
+        <button id="refreshBtn" class="secondary-btn">
+            Refresh Tickets
+        </button>
+
+    </section>
+
+    <section class="workspace">
+
+        <div class="queue-panel">
+
+            <div class="section-heading">
+                <h2>Unassigned Queue</h2>
+                <p>Select a ticket to generate an AI response.</p>
+            </div>
+
+            <div id="ticketList" class="ticket-list">
+                <div class="empty">Loading tickets...</div>
+            </div>
+
+        </div>
+
+        <div class="draft-panel">
+
+            <div class="section-heading">
+                <h2>AI Response Workspace</h2>
+                <p>Review every response before sending.</p>
+            </div>
+
+            <div id="draftPlaceholder" class="placeholder">
+                <div class="placeholder-icon">✦</div>
+                <h3>No Ticket Selected</h3>
+                <p>
+                    Select an unassigned ticket to generate a response
+                    using Claude.
+                </p>
+            </div>
+
+            <div id="draftContent" class="hidden">
+
+                <div class="ticket-meta">
+                    <span id="draftTicketNumber"></span>
+                    <span class="status-pill">Open</span>
+                </div>
+
+                <h3 id="draftSubject" class="draft-subject"></h3>
+
+                <div class="customer-message">
+                    <span class="field-label">CUSTOMER MESSAGE</span>
+                    <p id="customerMessage"></p>
+                </div>
+
+                <div class="response-area">
+                    <label class="field-label" for="aiResponse">
+                        GROQ GENERATED RESPONSE
+                    </label>
+
+                    <textarea id="aiResponse" rows="9"></textarea>
+                </div>
+
+                <div class="warning-note">
+                    Review and edit the AI response before submitting.
+                    Final submission must happen through the authenticated
+                    osTicket staff panel.
+                </div>
+
+                <div class="action-row">
+
+                    <button id="copyBtn" class="secondary-btn">
+                        Copy Response
+                    </button>
+
+                    <button id="openTicketBtn" class="primary-btn">
+                        Open osTicket
+                    </button>
+
+                </div>
+
+                <p id="actionMessage" class="action-message"></p>
+                <p id="usageInfo" class="usage"></p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Connected to osTicket database and Groq |
+        Human approval required
+    </footer>
+
+</main>
+
+<script src="/script.js"></script>
+
+</body>
+</html>
